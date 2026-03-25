@@ -1,0 +1,27 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+   http://www.springframework.org/schema/beans/spring-beans-3.0.xsd">
+
+	<!-- Definicion del bean textEditor. -->
+	<!-- Le indicamos a Spring que queremos que gestione (cree y mantenga) un 
+		objeto de esta clase dentro del contenedor. -->
+	<bean id="textEditor"
+		class="com.github.sanchezih.di.cb.TextEditor">
+
+		<!-- Inyeccion de dependencia por constructor. -->
+		<!-- Spring va a buscar el bean "spellChecker" y se lo va a pasar al constructor 
+			de TextEditor. -->
+		<!-- Es equivalente a hacer manualmente: new TextEditor(spellChecker) -->
+		<constructor-arg ref="spellChecker" />
+	</bean>
+
+	<!-- Definicion del bean spellChecker. -->
+	<!-- Este objeto tambien es gestionado por Spring y sera utilizado como 
+		dependencia de otros beans (en este caso, TextEditor). -->
+	<bean id="spellChecker"
+		class="com.github.sanchezih.di.cb.SpellChecker"></bean>
+
+</beans>
